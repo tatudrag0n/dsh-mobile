@@ -177,8 +177,8 @@ export async function unpackRuntime(options) {
 
   for (const entry of packages) {
     if (entry.Architecture !== arch && entry.Architecture !== 'all') continue
-    const file = path.join(debDir, entry.Filename.split('/').pop().replace(':', '%3a'))
-    await download(`${MIRROR}/${entry.Filename.replace(':', '%3a')}`, file, entry)
+    const file = path.join(debDir, entry.Filename.split('/').pop().replaceAll(':', '%3a'))
+    await download(`${MIRROR}/${entry.Filename.replaceAll(':', '%3a')}`, file, entry)
     const dataMember = listAr(file).find((member) => member.name.startsWith('data.tar'))
     if (dataMember === undefined) throw new Error(`data.tar がありません: ${file}`)
     const tarPath = path.join(tarDir, `${entry.Package}.tar`)

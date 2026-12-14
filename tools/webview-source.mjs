@@ -26,8 +26,8 @@ const parsed = [];
 client.addEventListener("message", (event) => {
 	const message = JSON.parse(event.data);
 	if (message.id !== undefined) {
-		const resolver = pending.get(message.id);
-		if (resolver) {
+		const resolver = Number.isSafeInteger(message.id) ? pending.get(message.id) : undefined;
+		if (typeof resolver === "function") {
 			pending.delete(message.id);
 			resolver(message);
 		}
