@@ -1387,7 +1387,7 @@ html[data-dsh-mobile-keyboard] .dsh-mobile-nav { display: none !important; }
 				const raw = window.localStorage.getItem(KEY);
 				if (raw === null) return [];
 				const parsed = JSON.parse(raw);
-				return Array.isArray(parsed) ? parsed.filter((entry) => typeof entry === "string") : [];
+				return Array.isArray(parsed) ? parsed.filter((entry) => typeof entry === "string" && /^[0-9a-z]{1,16}$/.test(entry)) : [];
 			} catch (error) {
 				return [];
 			}
@@ -1411,6 +1411,7 @@ html[data-dsh-mobile-keyboard] .dsh-mobile-nav { display: none !important; }
 		 * @param value - the fingerprint.
 		 */
 		const remember = (value) => {
+			if (!/^[0-9a-z]{1,16}$/.test(value)) return;
 			try {
 				const seen = readSeen();
 				if (seen.includes(value)) return;

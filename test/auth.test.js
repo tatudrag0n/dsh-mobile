@@ -106,7 +106,7 @@ test("a correct PIN clears the count, and the count is per address", () => {
  *   factory the page would have used itself.
  */
 function runPairPage(page, respond) {
-	const script = /<script>([\s\S]*?)<\/script>/.exec(page);
+	const script = [...page.matchAll(/<script([^>]*)>([\s\S]*?)<\/script[^>]*>/gi)].find((match) => !/\bsrc\s*=/.test(match[1]) && match[2].trim() !== "")?.[2] ?? null;
 	assert.ok(script !== null, "the page carries its own script");
 	const elements = new Map();
 	const requests = [];
@@ -158,7 +158,7 @@ function runPairPage(page, respond) {
 		JSON,
 		setTimeout,
 	};
-	runInNewContext(script[1], sandbox);
+	runInNewContext(script, sandbox);
 	return { elements, requests, element };
 }
 

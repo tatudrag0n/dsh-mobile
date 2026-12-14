@@ -34,8 +34,8 @@ let nextId = 1;
 const pending = new Map();
 socketClient.addEventListener("message", (event) => {
 	const message = JSON.parse(event.data);
-	const resolver = pending.get(message.id);
-	if (resolver) {
+	const resolver = Number.isSafeInteger(message.id) ? pending.get(message.id) : undefined;
+	if (typeof resolver === "function") {
 		pending.delete(message.id);
 		resolver(message);
 	}
